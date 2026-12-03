@@ -12,7 +12,7 @@ from src import pipeline
 from src.config import APP_VERSIE, ESCO_VERSIE, VOORBEELD_MAP
 from src.demo import laad_vooraf_berekend, zoek_voorbeeld
 from src.esco import EscoFout
-from src.classify import laad_kader
+from src.classify import laad_kader, laad_kwalificaties
 from src.export import is_definitief, naar_csv, naar_json
 from src.llm_providers import LLMFout, kies_provider
 from src.models import Profiel, ProfielSkill
@@ -135,18 +135,20 @@ def beslissing_markdown(skill: ProfielSkill) -> str:
     """De stappen die tot de indeling hebben geleid, in gewone taal."""
     rubrieken = sorted({RUBRIEK_NAMEN[r] for r in [skill.rubriek, *skill.extra_rubrieken]})
     woorden = ", ".join(f'"{w}"' for w in skill.signaalwoorden) or "geen"
+    papieren = ", ".join(f'"{k}"' for k in skill.kwalificaties) or "geen"
     model = (
         f"{CATEGORIE_NAAM[skill.model_categorie]} (betrouwbaarheid {skill.betrouwbaarheid})"
         if skill.model_categorie else "geen oordeel"
     )
     regels = [
         f"1. **Kopje in de vacature:** {', '.join(rubrieken)}",
-        f"2. **Signaalwoorden:** {woorden}",
-        f"3. **Regels** (classificatiekader): {CATEGORIE_NAAM[skill.regel_advies]}, want {skill.regel_reden or 'geen signaal'}",
-        f"4. **AI-model:** {model}",
+        f"2. **Signaalwoorden** (hoe hard is de eis): {woorden}",
+        f"3. **Kwalificaties** (diploma, certificaat, rijbewijs): {papieren}",
+        f"4. **Regels** (classificatiekader): {CATEGORIE_NAAM[skill.regel_advies]}, want {skill.regel_reden or 'geen signaal'}",
+        f"5. **AI-model:** {model}",
     ]
     if skill.vangnet:
-        regels.append(f"5. **Vangnet:** {skill.vangnet}")
+        regels.append(f"6. **Vangnet:** {skill.vangnet}")
     regels.append(f"\n**Uitkomst: {CATEGORIE_NAAM[skill.categorie]}**")
     return "\n".join(regels)
 
@@ -164,6 +166,8 @@ def _regel_html(r) -> str:
     kop = f"Kopje: {e(RUBRIEK_NAMEN.get(r.rubriek or 'overig', 'overig'))}"
     if r.signaalwoorden:
         kop += " · signaalwoorden: " + ", ".join(f"<b>{e(w)}</b>" for w in r.signaalwoorden)
+    if r.kwalificaties:
+        kop += " · kwalificaties: " + ", ".join(f"<b>{e(k)}</b>" for k in r.kwalificaties)
     regels = [kop]
     for s in r.stappen:
         if s.esco_uri:
@@ -228,24 +232,40 @@ def toon_aannames() -> None:
   "geen passende ESCO-skill": een slechte koppeling is erger dan geen koppeling.
 - Gaan meerdere zinnen over dezelfde ESCO-skill, dan worden ze **samen** beoordeeld.
 
-**Instroom of on the job?**
-1. **Bij twijfel altijd on the job.** Een onterechte instroomeis sluit werkzoekenden uit.
-2. Signaalwoorden in de zin gaan voor (zie hieronder). Staan er signalen voor allebei in, dan is dat twijfel.
-3. Geen signaalwoord? Dan telt het kopje: onder *wat vragen wij* is het een eis, onder *wat bieden wij* leer je
-   het op het werk. Onder *wat ga je doen* zegt het kopje niets.
-4. Het AI-model weegt dit samen met het classificatiekader. Daarna gelden vangnetten: zegt het model instroom
+**Instroom of on the job?** De regels kijken in deze volgorde:
+1. **Signaalwoorden en kwalificaties.** Een eis-woord ("vereist") of een kwalificatie (diploma, VCA, rijbewijs)
+   maakt het instroom; een leer-signaal ("pré", "wij leiden je op", "via onze app") maakt het on the job.
+   Staan er signalen voor allebei in, dan is dat twijfel: on the job.
+2. **Het kopje.** Onder *wat vragen wij* is het een eis, onder *wat bieden wij* leer je het op het werk.
+3. **Veiligheidskritisch.** Een taak waarbij verkeerd aanleren een risico is voor cliënt, collega of jezelf
+   (medicatie, wondverzorging, elektrische installaties) is instroom, ook als er geen signaalwoord staat.
+4. **Bij twijfel on the job.** Geeft de vacature verder geen houvast, dan is het on the job: een onterechte
+   instroomeis sluit werkzoekenden uit.
+5. Het AI-model weegt dit samen met het classificatiekader. Daarna gelden vangnetten: zegt het model instroom
    met lage betrouwbaarheid, of vinden de regels een leer-signaal, dan wordt het on the job.
-5. Elke instroomeis moet door een mens worden bevestigd.
+6. Elke instroomeis moet door een mens worden bevestigd.
 """
     )
-    links, rechts = st.columns(2)
-    with links:
-        st.markdown("**Signaalwoorden voor instroom**")
+    st.markdown("**De lijsten die de regels gebruiken**")
+    kolommen = st.columns(2)
+    with kolommen[0]:
+        st.markdown("*Signaalwoorden voor instroom* (hoe hard is de eis)")
         st.write(", ".join(kader["categorieen"]["instroom"]["signaalwoorden"]))
-    with rechts:
-        st.markdown("**Signaalwoorden voor on the job**")
+        st.markdown("*Signaalwoorden voor on the job*")
         st.write(", ".join(kader["categorieen"]["on_the_job"]["signaalwoorden"]))
-    st.caption("Het team kan deze regels aanpassen in config/classificatiekader.yaml, zonder code te wijzigen.")
+    with kolommen[1]:
+        st.markdown("*Kwalificaties* (de \"papiertjes\", per sector)")
+        per_groep: dict[str, list[str]] = {}
+        for term, soort, sector in laad_kwalificaties():
+            per_groep.setdefault(f"{sector} · {soort}", []).append(term)
+        st.markdown("\n".join(f"- **{groep}:** {', '.join(sorted(termen))}" for groep, termen in sorted(per_groep.items())))
+        st.markdown("*Veiligheidskritische handelingen* (per sector)")
+        handelingen = (kader.get("veiligheidskritisch") or {}).get("handelingen") or {}
+        st.markdown("\n".join(f"- **{sector}:** {', '.join(lijst)}" for sector, lijst in handelingen.items()))
+    st.caption(
+        "Het team kan deze lijsten aanpassen zonder code te wijzigen: signaalwoorden en veiligheidskritische "
+        "handelingen in config/classificatiekader.yaml, kwalificaties in config/kwalificaties.yaml."
+    )
 
 
 def toon_resultaat(profiel: Profiel) -> None:
@@ -268,6 +288,8 @@ def toon_profiel(profiel: Profiel) -> None:
         st.markdown(f"**Herkend ESCO-beroep:** [{profiel.beroep.label}]({profiel.beroep.uri})")
     else:
         st.markdown("**Herkend ESCO-beroep:** geen passend beroep gevonden")
+    if profiel.vakdiploma:
+        st.markdown(f"**Gevraagd vakdiploma:** _{html.escape(profiel.vakdiploma)}_")
 
     # Teller
     a, b, c = st.columns(3)

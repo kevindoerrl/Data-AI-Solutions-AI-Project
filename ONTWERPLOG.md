@@ -4,6 +4,33 @@ Per versie: welk model, welke prompts, welke ESCO-versie, welke aannames en keuz
 
 ---
 
+## v0.3.0 — Tweede feedbackronde Troxler (3 december 2026)
+
+### Aanleiding
+1. Bij de signaalwoorden voor instroom stonden twee soorten door elkaar: echte signaalwoorden ("vereist", "verplicht") en kwalificaties ("diploma", "VCA", "rijbewijs"). Die tweede lijst groeit per beroep en vraagt onderhoud: maak er twee lijsten van.
+2. Is "bij twijfel altijd on the job" een goede basisaanname? Voorbeeld: "wondverzorging uitvoeren" stond bij Verzorgende IG op on the job, terwijl het uit "je voert verpleegtechnische handelingen uit" komt.
+
+### Wijzigingen
+- **Twee lijsten.** `config/classificatiekader.yaml` bevat alleen nog signaalwoorden (hoe hard is de eis). De kwalificaties staan in een nieuw bestand `config/kwalificaties.yaml`, per sector (algemeen, techniek, logistiek, zorg) en per soort (diploma, certificaat, rijbewijs, registratie). Een kwalificatie in een zin is een formele eis (instroom), tenzij dezelfde zin een leer-signaal heeft ("of je haalt het via ons") -> twijfel -> on the job. De interface toont signaalwoorden en kwalificaties apart.
+- **"Bij twijfel on the job" aangescherpt.** Twijfel betekent nu expliciet: geen houvast of tegenstrijdige signalen. Een **veiligheidskritische taak** is geen twijfel: als verkeerd aanleren een risico is voor cliënt, collega of de werknemer zelf, is de taak instroom (betrouwbaarheid "midden", dus altijd nog door een mens te bevestigen). De handelingen staan per sector in `veiligheidskritisch` in het kader (zorg: medicatie, wondverzorging, verpleegtechnische handelingen, …; techniek: elektrische installaties, groepenkasten, storingen, …). Een leer-signaal ("wij leiden je op") wint nog steeds.
+- **Organisatiespecifiek** ("onze app", "ons systeem", "onze werkwijze") is nu een on-the-job-signaal.
+- **Gevraagd vakdiploma** wordt herkend en getoond, en gaat als context naar het AI-model. Het maakt taken níet automatisch instroom (zie overwogen alternatief).
+
+### Overwogen en verworpen: de vakdiplomaregel
+Eerst geprobeerd: "vraagt de vacature een vakdiploma, dan zijn alle taken instroom". Resultaat met de mock: Verzorgende IG 9 van 9 instroom, elektromonteur 11 van 14. Dat maakt het diploma opnieuw tot drempel voor elke taak, terwijl het project juist wil laten zien wat op de werkvloer te leren is. Met het criterium "veiligheidskritisch" blijft Verzorgende IG genuanceerd: medicatie en wondverzorging instroom; persoonlijke verzorging, observeren, zorgplan en begeleiden on the job.
+
+### Resultaat voorbeelden (mock)
+| Vacature | v0.2.0 instroom | v0.3.0 instroom |
+|---|---|---|
+| Verzorgende IG | 3 van 9 | 5 van 9 (+ medicatie, wondverzorging) |
+| Elektromonteur | 5 van 14 | 11 van 14 (installeren, testen, storingen: werken aan elektrische installaties) |
+| Logistiek medewerker | 3 van 11 | 3 van 11 |
+
+### Open punt voor de opdrachtgever
+De lijst veiligheidskritische handelingen is een eerste aanzet van het team. Laat hem per sector valideren (zorg: aansluiten bij voorbehouden en risicovolle handelingen; techniek: NEN 3140).
+
+---
+
 ## v0.2.0 — Feedback Troxler en "achter de schermen" (17 november 2026)
 
 ### Aanleiding

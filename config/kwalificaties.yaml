@@ -1,0 +1,59 @@
+# Kwalificaties: de "papiertjes" die iemand moet hebben.
+#
+# Dit zijn GEEN signaalwoorden. Een signaalwoord ("vereist", "pré") zegt hoe hard een eis is;
+# een kwalificatie zegt WAT er geëist wordt: een diploma, certificaat, rijbewijs of registratie.
+# Staat er een kwalificatie in een zin, dan is dat een formele eis (instroom), tenzij dezelfde
+# zin een leer-signaal bevat ("of je haalt het via ons", "is een pré") -> twijfel -> on the job.
+#
+# Deze lijst groeit met elk nieuw beroep. Het team kan hem aanvullen zonder code te wijzigen:
+# zet een nieuwe term onder de juiste sector en soort. Hoofdletters maken niet uit; een term
+# matcht als los woord (ook "VCA-certificaat" bevat "vca").
+#
+# soort:
+#   diploma      vakopleiding (wordt ook getoond als "gevraagd vakdiploma")
+#   certificaat  certificaat of veiligheidsbewijs
+#   rijbewijs    rijbewijs of rijvaardigheidsbewijs
+#   registratie  wettelijke beroepsregistratie
+
+algemeen:
+  diploma:
+    - diploma
+    - mbo
+    - mbo-opleiding
+    - mbo-diploma
+    - hbo
+    - hbo-opleiding
+    - vakopleiding
+    - afgeronde opleiding
+  certificaat:
+    - certificaat
+  rijbewijs:
+    - rijbewijs
+    - rijbewijs b
+    - rijbewijs c
+    - code 95
+
+sectoren:
+  techniek:
+    diploma:
+      - elektrotechniek
+    certificaat:
+      - vca
+      - vca-basis
+      - vca-vol
+      - nen 3140
+      - nen3140
+      - nen 1010
+      - vakbekwaam persoon
+  logistiek:
+    certificaat:
+      - heftruckcertificaat
+      - reachtruckcertificaat
+      - certificaat heftruck
+  zorg:
+    diploma:
+      - verzorgende ig
+      - verpleegkundige niveau 4
+    registratie:
+      - big-registratie
+      - big-geregistreerd

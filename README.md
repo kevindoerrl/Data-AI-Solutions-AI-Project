@@ -16,12 +16,13 @@ Dit is een studentenproject van de minor Datadriven & AI Solutions (Hogeschool R
 | 2. Extractie | Het AI-model zoekt alle uitspraken over skills in de vacature, met de letterlijke zin ("bronzin") en signaalwoorden zoals "vereist" of "pré". | `src/extract.py` | ja |
 | 3. ESCO-koppeling | Per uitspraak zoekt de tool 8 kandidaat-skills in de ESCO-database. Het AI-model kiest de best passende, of "geen passende ESCO-skill". **De code controleert dat alleen URI's die ESCO zelf heeft teruggegeven in het resultaat komen.** | `src/esco.py`, `src/match.py` | ja |
 | 4. Beroep | De functietitel wordt opgezocht in ESCO; de eerste zoekhit is het beroep. Essentiële skills van dat beroep die niet in de vacature staan, worden getoond als "mogelijk ontbrekend" (niet automatisch toegevoegd). | `src/occupation.py` | nee |
-| 5. Classificatie | Regels (signaalwoorden uit `config/classificatiekader.yaml`) en het AI-model bepalen samen: instroom of on the job. **Bij twijfel altijd on the job.** | `src/classify.py` | ja |
+| 5. Classificatie | Regels (signaalwoorden, kwalificaties, kopje, veiligheidskritische taken) en het AI-model bepalen samen: instroom of on the job. **Bij twijfel on the job**; een veiligheidskritische taak is geen twijfel. | `src/classify.py` | ja |
 | 6. Menselijke review | In de interface bevestigt een mens elke instroomeis of zet die om naar on the job. Pas daarna is het profiel "definitief". | `app.py` | nee |
 | 7. Export | CSV en JSON met per skill: ESCO-label, ESCO-URI, categorie, toelichting, betrouwbaarheid, bronzin en of een mens het heeft bevestigd. Plus datum, model, ESCO-versie en app-versie. | `src/export.py` | nee |
 
 Zonder code aanpassen kan het team wijzigen:
-- **`config/classificatiekader.yaml`**: criteria en signaalwoorden voor instroom en on the job
+- **`config/classificatiekader.yaml`**: criteria, signaalwoorden en veiligheidskritische handelingen
+- **`config/kwalificaties.yaml`**: de "papiertjes" (diploma's, certificaten, rijbewijzen, registraties) per sector
 - **`config/prompts/*.md`**: de instructies voor het AI-model
 
 ---
@@ -135,7 +136,8 @@ Het laat ook zien of de projectdoelen gehaald zijn (precisie ≥ 0,70 en overeen
 app.py                         interface (Streamlit)
 src/                           pijplijn: privacy, extract, esco, match, occupation, classify, export,
                                llm_providers, models, pipeline, demo, evaluatie, config
-config/classificatiekader.yaml criteria en signaalwoorden (aanpasbaar zonder code)
+config/classificatiekader.yaml criteria, signaalwoorden, veiligheidskritische handelingen (aanpasbaar zonder code)
+config/kwalificaties.yaml      kwalificaties per sector (aanpasbaar zonder code)
 config/prompts/                instructies voor het AI-model
 data/voorbeelden/              drie fictieve voorbeeldvacatures
 data/precomputed/              vooraf berekende resultaten voor de demo-modus

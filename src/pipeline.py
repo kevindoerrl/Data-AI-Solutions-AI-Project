@@ -12,7 +12,7 @@ Stap 6 (menselijke review) gebeurt in de interface, stap 7 (export) in export.py
 from datetime import datetime
 from typing import Callable
 
-from src.classify import classificeer, regel_oordeel
+from src.classify import alleen_signaalwoorden, classificeer, kwalificaties_in, regel_oordeel, vind_vakdiploma
 from src.config import APP_VERSIE, ESCO_VERSIE
 from src.esco import EscoClient
 from src.extract import extraheer
@@ -85,12 +85,15 @@ def analyseer(
         for k in gekoppeld
     ]
     hergebruik = {k.skill.uri: k.skill.hergebruik for k in gekoppeld}
-    skills = classificeer(skills, provider, hergebruik)
+    vakdiploma = vind_vakdiploma([u.bronzin for u in extractie.uitspraken if u.rubriek != "aanbod"])
+    skills = classificeer(skills, provider, hergebruik, vakdiploma)
 
     # Ook voor uitspraken zonder ESCO-skill (bijv. "diploma Verzorgende IG") laten we zien
     # wat de regels ervan vinden, zodat zichtbaar is dat het wel een eis is.
     for item in uitleg:
-        item.regel_advies, item.regel_reden = regel_oordeel([item.bronzin], item.signaalwoorden, [item.rubriek])
+        item.regel_advies, item.regel_reden = regel_oordeel([item.bronzin], item.signaalwoorden, [item.rubriek], vakdiploma=vakdiploma)
+        item.kwalificaties = kwalificaties_in(item.bronzin)
+        item.signaalwoorden = alleen_signaalwoorden(item.signaalwoorden)
 
     return Profiel(
         functietitel=extractie.functietitel,
@@ -99,6 +102,7 @@ def analyseer(
         niet_gekoppeld=niet_gekoppeld,
         overgeslagen=extractie.overgeslagen,
         uitleg=uitleg,
+        vakdiploma=vakdiploma,
         mogelijk_ontbrekend=mogelijk_ontbrekend(beroep, skills),
         verwijderd=privacy.verwijderd,
         schone_tekst=privacy.schone_tekst,

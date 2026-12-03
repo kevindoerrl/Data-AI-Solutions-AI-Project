@@ -77,7 +77,7 @@ def test_kopje_aanbod_is_on_the_job():
 
 
 def test_kopje_taken_alleen_geeft_geen_advies():
-    assert regel_oordeel(["Je installeert groepenkasten."], rubrieken=["taken"])[0] is None
+    assert regel_oordeel(["Je vult werkbonnen in."], rubrieken=["taken"])[0] is None
 
 
 def test_signaalwoord_gaat_voor_kopje():

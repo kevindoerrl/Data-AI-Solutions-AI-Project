@@ -2,11 +2,15 @@
 #
 # Dit bestand kan het team aanpassen ZONDER code te wijzigen.
 # - "criteria" worden letterlijk aan het AI-model meegegeven als uitleg.
-# - "signaalwoorden" worden door de regels in src/classify.py herkend
-#   (hoofdletters maken niet uit; een woord matcht ook midden in een zin).
+# - "signaalwoorden" zeggen hoe HARD een eis is ("vereist", "pré"). Ze worden door de regels
+#   in src/classify.py herkend (hoofdletters maken niet uit; een woord matcht ook midden in een zin).
+# - Kwalificaties (diploma's, certificaten, rijbewijzen, registraties) staan NIET hier maar in
+#   config/kwalificaties.yaml: dat zijn geen signaalwoorden maar de eisen zelf.
 #
-# Belangrijkste regel van het project: BIJ TWIJFEL ALTIJD "on_the_job".
-# Een onterechte instroomeis sluit werkzoekenden uit.
+# Belangrijkste regel van het project: BIJ TWIJFEL ON THE JOB.
+# Een onterechte instroomeis sluit werkzoekenden uit. "Twijfel" betekent: de vacature geeft
+# geen enkel houvast (geen signaalwoord, geen kwalificatie, geen eis-kopje) of tegenstrijdige
+# signalen. UITZONDERING: een veiligheidskritische taak is nooit "twijfel" (zie hieronder).
 
 standaard_bij_twijfel: on_the_job
 
@@ -23,40 +27,67 @@ rubrieken:
     advies: on_the_job
     uitleg: staat bij wat de werkgever biedt, dus de werkgever leert dit aan
 
+# Veiligheidskritische taken. Een taak onder "wat ga je doen" zonder signaalwoord is normaal
+# twijfel -> on the job. Maar is het een handeling waarbij verkeerd aanleren een risico is voor
+# cliënt, collega of jezelf, dan is het geen twijfel: instroom (betrouwbaarheid "midden", dus een
+# mens bevestigt het altijd nog). Voorbeelden: medicatie toedienen en wondverzorging (risicovolle
+# handelingen in de zorg), werken aan elektrische installaties.
+# Staat er een leer-signaal in de zin ("wij leiden je op"), dan wint dat: de werkgever leidt op.
+# Deze lijst groeit per sector mee; het team kan hem aanvullen zonder code te wijzigen.
+veiligheidskritisch:
+  uitleg: veiligheidskritische handeling; verkeerd aanleren is een risico voor cliënt, collega of jezelf
+  handelingen:
+    zorg:
+      - medicatie
+      - geneesmiddelen
+      - wondverzorging
+      - verpleegtechnische handelingen
+      - injecteren
+      - injecties
+      - katheter
+      - sondevoeding
+    techniek:
+      - elektrische installaties
+      - groepenkast
+      - groepenkasten
+      - installaties
+      - laadpalen
+      - omvormers
+      - storingen
+      - onder spanning
+      - hoogspanning
+    algemeen:
+      - gevaarlijke stoffen
+      - werken op hoogte
+
 categorieen:
   instroom:
     naam: Instroom
     uitleg: Nodig bij de start van het werk.
     criteria:
       - naam: Wettelijk of formeel vereist
-        omschrijving: Diploma, certificaat, rijbewijs, VCA, BIG-registratie.
-        signaal: '"in bezit van", "vereist", "verplicht"; kwalificatie gekoppeld aan beroep'
+        omschrijving: Diploma, certificaat, rijbewijs, VCA, BIG-registratie (zie config/kwalificaties.yaml).
+        signaal: '"in bezit van", "vereist", "verplicht"; een kwalificatie uit de lijst'
       - naam: Veiligheidskritisch
-        omschrijving: Direct nodig om zelfstandig en veilig te kunnen starten.
-        signaal: werken met gevaarlijke stoffen, machines, zorg aan cliënten
+        omschrijving: Verkeerd aanleren is een risico voor cliënt, collega of jezelf, zoals medicatie toedienen, wondverzorging of werken aan elektrische installaties. Ook een taak zonder signaalwoord is dan instroom.
+        signaal: een handeling uit de lijst "veiligheidskritisch" in het kader
       - naam: Gevraagd in het profiel
         omschrijving: De vacature noemt het onder "wat vragen wij" of "jouw profiel", zonder het als pré of wens te benoemen.
         signaal: zin staat in de rubriek eisen, zonder on-the-job-signaalwoord
       - naam: Basisvaardigheden met lange leertijd
         omschrijving: Taalniveau, rekenvaardigheid, digitale basisvaardigheden; transversale skills.
         signaal: taalniveau, rekenen, ESCO transversale skills
+    # Eis-woorden: zeggen dat iets een harde eis is (de "papiertjes" staan in kwalificaties.yaml)
     signaalwoorden:
       - vereist
       - verplicht
       - in bezit van
       - beschikt over
       - je hebt een
-      - diploma
-      - certificaat
-      - rijbewijs
-      - vca
-      - big-registratie
-      - big-geregistreerd
-      - nen 3140
-      - nen3140
+      - afgeronde
       - must
       - noodzakelijk
-      - minimaal mbo
+      - minimaal
 
   on_the_job:
     naam: On the job
@@ -95,3 +126,8 @@ categorieen:
       - of je haalt deze
       - halen we samen
       - in de eerste maand
+      # organisatiespecifiek: systemen en werkwijzen van deze werkgever
+      - onze app
+      - ons systeem
+      - ons magazijnsysteem
+      - onze werkwijze

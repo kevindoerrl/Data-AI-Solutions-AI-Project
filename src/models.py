@@ -112,6 +112,7 @@ class ProfielSkill(BaseModel):
     # Andere zinnen uit de vacature die over dezelfde ESCO-skill gaan (worden samen beoordeeld)
     extra_bronzinnen: list[str] = Field(default_factory=list)
     extra_rubrieken: list[Rubriek] = Field(default_factory=list)
+    kwalificaties: list[str] = Field(default_factory=list)  # "papiertjes" in de bronzinnen
     categorie: Categorie = "on_the_job"
     toelichting: str = ""
     betrouwbaarheid: Betrouwbaarheid = "laag"
@@ -137,6 +138,7 @@ class UitspraakUitleg(BaseModel):
     gekozen_label: str | None = None
     gekozen_uri: str | None = None
     samengevoegd: bool = False  # dezelfde ESCO-skill kwam ook uit een andere zin
+    kwalificaties: list[str] = Field(default_factory=list)
     regel_advies: Categorie | None = None
     regel_reden: str = ""
 
@@ -157,6 +159,7 @@ class Profiel(BaseModel):
     niet_gekoppeld: list[SkillUitspraak] = Field(default_factory=list)
     overgeslagen: list[OvergeslagenZin] = Field(default_factory=list)
     uitleg: list[UitspraakUitleg] = Field(default_factory=list)
+    vakdiploma: str | None = None  # zin waarin de vacature een vakdiploma eist
     mogelijk_ontbrekend: list[EscoSkill] = Field(default_factory=list)
     verwijderd: list[Verwijdering] = Field(default_factory=list)
     schone_tekst: str = ""

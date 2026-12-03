@@ -43,6 +43,7 @@ class RegelUitleg:
     status: Status
     rubriek: str | None = None
     signaalwoorden: list[str] = field(default_factory=list)
+    kwalificaties: list[str] = field(default_factory=list)
     reden: str = ""
     stappen: list[Stap] = field(default_factory=list)
 
@@ -79,7 +80,8 @@ def per_regel(profiel: Profiel) -> list[RegelUitleg]:
             status: Status = "skill" if any(s.esco_uri for s in stappen) else "geen_esco"
             regels.append(RegelUitleg(
                 zin=zin, status=status, rubriek=items[0].rubriek,
-                signaalwoorden=sorted({w for i in items for w in i.signaalwoorden}), stappen=stappen,
+                signaalwoorden=sorted({w for i in items for w in i.signaalwoorden}),
+                kwalificaties=sorted({k for i in items for k in i.kwalificaties}), stappen=stappen,
             ))
         elif sleutel in overgeslagen:
             regels.append(RegelUitleg(zin=zin, status="overgeslagen", reden=overgeslagen[sleutel]))

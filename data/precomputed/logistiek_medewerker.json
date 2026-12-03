@@ -216,12 +216,13 @@
       "rubriek": "taken",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "on_the_job",
       "toelichting": "Geen duidelijk signaal gevonden; bij twijfel on the job.",
       "betrouwbaarheid": "laag",
       "door_mens_bevestigd": false,
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken",
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -234,12 +235,13 @@
       "rubriek": "taken",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "on_the_job",
       "toelichting": "Geen duidelijk signaal gevonden; bij twijfel on the job.",
       "betrouwbaarheid": "laag",
       "door_mens_bevestigd": false,
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken",
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -258,12 +260,15 @@
       "extra_rubrieken": [
         "taken"
       ],
+      "kwalificaties": [
+        "heftruckcertificaat"
+      ],
       "categorie": "instroom",
-      "toelichting": "De vacature stelt dit als eis bij de start (signaalwoord \"vereist\").",
+      "toelichting": "De vacature stelt dit als eis bij de start (kwalificatie \"heftruckcertificaat\" met signaalwoord \"vereist\").",
       "betrouwbaarheid": "midden",
       "door_mens_bevestigd": false,
       "regel_advies": "instroom",
-      "regel_reden": "signaalwoord \"vereist\"",
+      "regel_reden": "kwalificatie \"heftruckcertificaat\" met signaalwoord \"vereist\"",
       "model_categorie": "instroom",
       "vangnet": ""
     },
@@ -276,12 +281,13 @@
       "rubriek": "taken",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "on_the_job",
       "toelichting": "Geen duidelijk signaal gevonden; bij twijfel on the job.",
       "betrouwbaarheid": "laag",
       "door_mens_bevestigd": false,
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken",
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -290,16 +296,19 @@
       "esco_label": "gegevens over voorraden bijhouden",
       "uitspraak": "gegevens over voorraden bijhouden",
       "bronzin": "Je houdt de voorraad bij in ons magazijnsysteem WMS-Flow.",
-      "signaalwoorden": [],
+      "signaalwoorden": [
+        "ons magazijnsysteem"
+      ],
       "rubriek": "taken",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "on_the_job",
-      "toelichting": "Geen duidelijk signaal gevonden; bij twijfel on the job.",
-      "betrouwbaarheid": "laag",
+      "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (signaalwoord \"ons magazijnsysteem\").",
+      "betrouwbaarheid": "midden",
       "door_mens_bevestigd": false,
-      "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken",
+      "regel_advies": "on_the_job",
+      "regel_reden": "signaalwoord \"ons magazijnsysteem\"",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -311,6 +320,7 @@
       "signaalwoorden": [
         "wij leiden je op",
         "leiden je op",
+        "ons magazijnsysteem",
         "pré"
       ],
       "rubriek": "aanbod",
@@ -322,6 +332,7 @@
         "taken",
         "eisen"
       ],
+      "kwalificaties": [],
       "categorie": "on_the_job",
       "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (signaalwoord \"pré\").",
       "betrouwbaarheid": "midden",
@@ -340,12 +351,13 @@
       "rubriek": "taken",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "on_the_job",
       "toelichting": "Geen duidelijk signaal gevonden; bij twijfel on the job.",
       "betrouwbaarheid": "laag",
       "door_mens_bevestigd": false,
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken",
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -356,19 +368,21 @@
       "bronzin": "VCA-basis is verplicht (of je haalt het in de eerste maand via ons).",
       "signaalwoorden": [
         "verplicht",
-        "vca",
         "of je haalt het",
         "in de eerste maand"
       ],
       "rubriek": "eisen",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [
+        "vca-basis"
+      ],
       "categorie": "on_the_job",
-      "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (twijfel: zowel een eis (\"verplicht\") als een leer-signaal (\"of je haalt het\"); bij twijfel on the job).",
+      "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (twijfel: zowel een eis \"verplicht\" als een leer-signaal (\"of je haalt het\"); bij twijfel on the job).",
       "betrouwbaarheid": "midden",
       "door_mens_bevestigd": false,
       "regel_advies": "on_the_job",
-      "regel_reden": "twijfel: zowel een eis (\"verplicht\") als een leer-signaal (\"of je haalt het\"); bij twijfel on the job",
+      "regel_reden": "twijfel: zowel een eis \"verplicht\" als een leer-signaal (\"of je haalt het\"); bij twijfel on the job",
       "model_categorie": "on_the_job",
       "vangnet": ""
     },
@@ -381,6 +395,7 @@
       "rubriek": "eisen",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "instroom",
       "toelichting": "De vacature stelt dit als eis bij de start (staat bij de eisen (\"wat vragen wij\" / \"jouw profiel\") zonder woorden als \"pré\" of \"mooi meegenomen\").",
       "betrouwbaarheid": "midden",
@@ -399,6 +414,7 @@
       "rubriek": "eisen",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [],
       "categorie": "instroom",
       "toelichting": "De vacature stelt dit als eis bij de start (staat bij de eisen (\"wat vragen wij\" / \"jouw profiel\") zonder woorden als \"pré\" of \"mooi meegenomen\").",
       "betrouwbaarheid": "midden",
@@ -414,18 +430,20 @@
       "uitspraak": "voertuigen besturen",
       "bronzin": "Een rijbewijs B is mooi meegenomen.",
       "signaalwoorden": [
-        "rijbewijs",
         "mooi meegenomen"
       ],
       "rubriek": "eisen",
       "extra_bronzinnen": [],
       "extra_rubrieken": [],
+      "kwalificaties": [
+        "rijbewijs b"
+      ],
       "categorie": "on_the_job",
-      "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (twijfel: zowel een eis (\"rijbewijs\") als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job).",
+      "toelichting": "De vacature geeft aan dat dit geleerd kan worden of een wens is (twijfel: zowel een kwalificatie \"rijbewijs b\" als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job).",
       "betrouwbaarheid": "midden",
       "door_mens_bevestigd": false,
       "regel_advies": "on_the_job",
-      "regel_reden": "twijfel: zowel een eis (\"rijbewijs\") als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job",
+      "regel_reden": "twijfel: zowel een kwalificatie \"rijbewijs b\" als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job",
       "model_categorie": "on_the_job",
       "vangnet": ""
     }
@@ -492,8 +510,9 @@
       "gekozen_label": "goederen ontvangen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/2cae39d6-78c2-4ce3-bee8-628504371463",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken"
     },
     {
       "uitspraak": "gelijktijdig meerdere orders uitvoeren",
@@ -513,8 +532,9 @@
       "gekozen_label": "gelijktijdig meerdere orders uitvoeren",
       "gekozen_uri": "http://data.europa.eu/esco/skill/e5d1039d-f206-4031-abdd-cd4d222d9f87",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken"
     },
     {
       "uitspraak": "heftrucks bedienen",
@@ -534,8 +554,9 @@
       "gekozen_label": "heftrucks bedienen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/28cb374e-6261-4133-8371-f9a5470145da",
       "samengevoegd": true,
+      "kwalificaties": [],
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken"
     },
     {
       "uitspraak": "vracht lossen",
@@ -555,14 +576,17 @@
       "gekozen_label": "vracht lossen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/042f91e3-cccc-4d51-b635-bb14ffe90cfc",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken"
     },
     {
       "uitspraak": "gegevens over voorraden bijhouden",
       "bronzin": "Je houdt de voorraad bij in ons magazijnsysteem WMS-Flow.",
       "rubriek": "taken",
-      "signaalwoorden": [],
+      "signaalwoorden": [
+        "ons magazijnsysteem"
+      ],
       "kandidaten": [
         "gegevens over voorraden bijhouden",
         "gegevens over de biedgeschiedenis bijhouden",
@@ -576,14 +600,17 @@
       "gekozen_label": "gegevens over voorraden bijhouden",
       "gekozen_uri": "http://data.europa.eu/esco/skill/f60416d5-2d98-4401-ba0d-b92b53e01d86",
       "samengevoegd": false,
-      "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "kwalificaties": [],
+      "regel_advies": "on_the_job",
+      "regel_reden": "signaalwoord \"ons magazijnsysteem\""
     },
     {
       "uitspraak": "een magazijnbeheersysteem gebruiken",
       "bronzin": "Je houdt de voorraad bij in ons magazijnsysteem WMS-Flow.",
       "rubriek": "taken",
-      "signaalwoorden": [],
+      "signaalwoorden": [
+        "ons magazijnsysteem"
+      ],
       "kandidaten": [
         "een magazijnbeheersysteem gebruiken",
         "GPS-systemen gebruiken",
@@ -597,8 +624,9 @@
       "gekozen_label": "een magazijnbeheersysteem gebruiken",
       "gekozen_uri": "http://data.europa.eu/esco/skill/7c821387-b428-4f75-b5a7-7b038aa81cfd",
       "samengevoegd": true,
-      "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "kwalificaties": [],
+      "regel_advies": "on_the_job",
+      "regel_reden": "signaalwoord \"ons magazijnsysteem\""
     },
     {
       "uitspraak": "gezondheid en veiligheid op de werkplek",
@@ -618,8 +646,9 @@
       "gekozen_label": "gezondheid en veiligheid op de werkplek",
       "gekozen_uri": "http://data.europa.eu/esco/skill/198b614d-a9af-46f5-b3fd-2672b401dd8e",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": null,
-      "regel_reden": "geen signaalwoord; staat alleen bij de taken"
+      "regel_reden": "geen signaalwoord en niet veiligheidskritisch; staat alleen bij de taken"
     },
     {
       "uitspraak": "heftrucks bedienen",
@@ -641,8 +670,11 @@
       "gekozen_label": "heftrucks bedienen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/28cb374e-6261-4133-8371-f9a5470145da",
       "samengevoegd": true,
+      "kwalificaties": [
+        "heftruckcertificaat"
+      ],
       "regel_advies": "instroom",
-      "regel_reden": "signaalwoord \"vereist\""
+      "regel_reden": "kwalificatie \"heftruckcertificaat\" met signaalwoord \"vereist\""
     },
     {
       "uitspraak": "gezondheids- en veiligheidsnormen toepassen",
@@ -650,7 +682,6 @@
       "rubriek": "eisen",
       "signaalwoorden": [
         "verplicht",
-        "vca",
         "of je haalt het",
         "in de eerste maand"
       ],
@@ -667,8 +698,11 @@
       "gekozen_label": "gezondheids- en veiligheidsnormen toepassen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/dcc96a49-0bac-4a9c-8f8e-a32b4e47e6eb",
       "samengevoegd": false,
+      "kwalificaties": [
+        "vca-basis"
+      ],
       "regel_advies": "on_the_job",
-      "regel_reden": "twijfel: zowel een eis (\"verplicht\") als een leer-signaal (\"of je haalt het\"); bij twijfel on the job"
+      "regel_reden": "twijfel: zowel een eis \"verplicht\" als een leer-signaal (\"of je haalt het\"); bij twijfel on the job"
     },
     {
       "uitspraak": "mondeling in het Nederlands communiceren",
@@ -688,6 +722,7 @@
       "gekozen_label": "mondeling in het Nederlands communiceren",
       "gekozen_uri": "http://data.europa.eu/esco/skill/c44b765b-76fb-4a16-be7e-9925beee072c",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": "instroom",
       "regel_reden": "staat bij de eisen (\"wat vragen wij\" / \"jouw profiel\") zonder woorden als \"pré\" of \"mooi meegenomen\""
     },
@@ -709,6 +744,7 @@
       "gekozen_label": "stressbestendig zijn",
       "gekozen_uri": "http://data.europa.eu/esco/skill/d15f8745-28f8-4abf-a7b6-6cb8a304efd2",
       "samengevoegd": false,
+      "kwalificaties": [],
       "regel_advies": "instroom",
       "regel_reden": "staat bij de eisen (\"wat vragen wij\" / \"jouw profiel\") zonder woorden als \"pré\" of \"mooi meegenomen\""
     },
@@ -732,6 +768,7 @@
       "gekozen_label": "een magazijnbeheersysteem gebruiken",
       "gekozen_uri": "http://data.europa.eu/esco/skill/7c821387-b428-4f75-b5a7-7b038aa81cfd",
       "samengevoegd": true,
+      "kwalificaties": [],
       "regel_advies": "on_the_job",
       "regel_reden": "signaalwoord \"pré\""
     },
@@ -740,7 +777,6 @@
       "bronzin": "Een rijbewijs B is mooi meegenomen.",
       "rubriek": "eisen",
       "signaalwoorden": [
-        "rijbewijs",
         "mooi meegenomen"
       ],
       "kandidaten": [
@@ -756,8 +792,11 @@
       "gekozen_label": "voertuigen besturen",
       "gekozen_uri": "http://data.europa.eu/esco/skill/2a82241a-216e-44d8-bb50-6b9a0ef82084",
       "samengevoegd": false,
+      "kwalificaties": [
+        "rijbewijs b"
+      ],
       "regel_advies": "on_the_job",
-      "regel_reden": "twijfel: zowel een eis (\"rijbewijs\") als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job"
+      "regel_reden": "twijfel: zowel een kwalificatie \"rijbewijs b\" als een leer-signaal (\"mooi meegenomen\"); bij twijfel on the job"
     },
     {
       "uitspraak": "een magazijnbeheersysteem gebruiken",
@@ -780,10 +819,12 @@
       "gekozen_label": "een magazijnbeheersysteem gebruiken",
       "gekozen_uri": "http://data.europa.eu/esco/skill/7c821387-b428-4f75-b5a7-7b038aa81cfd",
       "samengevoegd": true,
+      "kwalificaties": [],
       "regel_advies": "on_the_job",
       "regel_reden": "signaalwoord \"wij leiden je op\""
     }
   ],
+  "vakdiploma": null,
   "mogelijk_ontbrekend": [
     {
       "uri": "http://data.europa.eu/esco/skill/af582ee4-bbc8-436c-96f2-df0cb2049f5d",
@@ -997,9 +1038,9 @@
   ],
   "schone_tekst": "Logistiek medewerker (32-40 uur) – Distributiecentrum Waalhaven\n\nOver ons\nTransHaven Logistics is een fictief distributiecentrum in de Rotterdamse haven. Vanuit ons magazijn leveren we dagelijks duizenden orders aan winkels in de Randstad.\n\nWat ga je doen?\n- Je ontvangt en controleert binnenkomende goederen.\n- Je verzamelt orders met een handscanner (order picking).\n- Je laadt en lost vrachtwagens met een elektrische pallettruck en een heftruck.\n- Je houdt de voorraad bij in ons magazijnsysteem WMS-Flow.\n- Je zorgt voor een veilige en opgeruimde werkplek.\n\nWat vragen wij?\n- Een geldig heftruckcertificaat is vereist.\n- VCA-basis is verplicht (of je haalt het in de eerste maand via ons).\n- Je spreekt en begrijpt Nederlands op basisniveau, zodat je veiligheidsinstructies kunt volgen.\n- Je kunt goed samenwerken in een team en bent stressbestendig in de piekuren.\n- Ervaring met een warehouse management systeem is een pré.\n- Een rijbewijs B is mooi meegenomen.\n\nWat bieden wij?\n- Wij leiden je op in het werken met de handscanner en WMS-Flow.\n- Een inwerkperiode van vier weken met een vaste buddy.\n- Een vast contract na zes maanden bij goed functioneren.\n\nInteresse?\nNeem contact op met [contactpersoon] via [e-mailadres] of bel [telefoonnummer].\n",
   "metadata": {
-    "datum": "2026-11-17T11:36:35",
+    "datum": "2026-12-03T13:46:23",
     "model": "mock/mock-regels-v1",
     "esco_versie": "v1.2.0",
-    "app_versie": "0.2.0"
+    "app_versie": "0.3.0"
   }
 }
