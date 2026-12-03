@@ -1,0 +1,39 @@
+# Houdt https://vacature-esco.streamlit.app wakker tot en met 12 december 2026
+# (stand-up poster op het AI Symposium van 11 december).
+#
+# Draait elke 3 uur. GitHub kan een geplande run een kwartier of meer later starten;
+# Streamlit laat een app pas na veel langere tijd zonder bezoek slapen, dus dat is ruim genoeg.
+# Na 12 december doet het script niets meer (zie EINDDATUM in scripts/wakker_houden.py);
+# daarna kun je dit bestand verwijderen.
+#
+# Handmatig starten: GitHub -> tab Actions -> "App wakker houden" -> Run workflow.
+
+name: App wakker houden
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+jobs:
+  wakker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright installeren
+        run: |
+          pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: App bezoeken
+        run: python scripts/wakker_houden.py
+      - name: Schermafbeelding bij een fout bewaren
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wakker-houden-fout
+          path: wakker_houden_fout.png
+          if-no-files-found: ignore
